@@ -805,8 +805,8 @@ $("refreshVisits").addEventListener("click",loadVisits);
 
 /* INIT */
 async function init(){
- if(!SUPABASE_URL.startsWith("https://") ||
-    SUPABASE_KEY==="MET_TA_CLE_ANON_ICI" ||
+ if(!SUPABASE_URL.startsWith("https://ojmxflgktmdghorcqntl.supabase.co/rest/v1/") ||
+    SUPABASE_KEY==="sb_publishable_2PR0zlEiaMd9D5tuY_ppBg_I5Rlu41h" ||
     !window.supabase){
   message($("authMessage"),"Configuration Supabase manquante. Remplace l'URL et la clé publique.");
   return;
