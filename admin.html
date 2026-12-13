@@ -320,17 +320,14 @@ td{color:#ddd}
       <div class="field">
        <label>Prix en FC (calcul automatique)</label>
        <div class="fc-display" id="pFC">0 FC</div>
-      </div>
-<label>Photo du produit</label>
-<!-- 1. Choisis dans la galerie -->
+                                   </div><label>Photo du produit</label>
 <input type="file" id="pPhotoFile" accept="image/*">
-<!-- 2. On garde l'URL pour les anciennes photos -->
-<input id="pPhoto" type="url" placeholder="https://... ou lien photo">
-<!-- 3. L'aperçu de la photo -->
+<input id="pPhoto" type="text" placeholder="Lien photo si tu en as un, sinon laisse vide">
 <img id="photoPreview" class="hidden" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
-     </div><label style="margin-top:20px; display:block;">Vidéo du produit (optionnel)</label>
+
+<label style="margin-top:20px; display:block;">Vidéo du produit (optionnel)</label>
 <input type="file" id="pVideoFile" accept="video/*">
-<input id="pVideo" type="url" placeholder="https://... ou lien vidéo">
+<input id="pVideo" type="text" placeholder="Lien vidéo si tu en as un, sinon laisse vide">
 <video id="videoPreview" class="hidden" controls style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;"></video>
      <div id="productMessage"></div>
      <div class="form-actions">
