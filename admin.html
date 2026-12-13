@@ -835,7 +835,32 @@ async function init(){
   message($("authMessage"),"Erreur Supabase : "+e.message);
  }
 }
-init();
+$("pPhotoFile").addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")){
+    alert("Choisis une image valide.");
+    this.value = "";
+    return;
+  }
+  const preview = $("photoPreview");
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+});
+
+$("pVideoFile").addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("video/")){
+    alert("Choisis une vidéo valide.");
+    this.value = "";
+    return;
+  }
+  const preview = $("videoPreview");
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+});
+ init();
 </script>
 </body>
 </html>
