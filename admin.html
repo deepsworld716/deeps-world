@@ -321,10 +321,13 @@ td{color:#ddd}
        <label>Prix en FC (calcul automatique)</label>
        <div class="fc-display" id="pFC">0 FC</div>
       </div>
-      <div class="field field-full">
-       <label>URL de la photo</label>
-       <input type="url" id="pPhoto" placeholder="https://..." required>
-      </div>
+<label>Photo du produit</label>
+<!-- 1. Choisis dans la galerie -->
+<input type="file" id="pPhotoFile" accept="image/*">
+<!-- 2. On garde l'URL pour les anciennes photos -->
+<input id="pPhoto" type="url" placeholder="https://... ou lien photo">
+<!-- 3. L'aperçu de la photo -->
+<img id="photoPreview" class="hidden" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
      </div>
      <div id="productMessage"></div>
      <div class="form-actions">
