@@ -328,7 +328,10 @@ td{color:#ddd}
 <input id="pPhoto" type="url" placeholder="https://... ou lien photo">
 <!-- 3. L'aperçu de la photo -->
 <img id="photoPreview" class="hidden" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
-     </div>
+     </div><label style="margin-top:20px; display:block;">Vidéo du produit (optionnel)</label>
+<input type="file" id="pVideoFile" accept="video/*">
+<input id="pVideo" type="url" placeholder="https://... ou lien vidéo">
+<video id="videoPreview" class="hidden" controls style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;"></video>
      <div id="productMessage"></div>
      <div class="form-actions">
       <button type="submit" class="btn btn-gold" id="saveProductBtn">PUBLIER</button>
