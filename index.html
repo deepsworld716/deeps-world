@@ -1,917 +1,677 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="DEEPS WORLD - Le style qui te définit. Découvrez notre collection premium à Bukavu.">
-<title>DEEPS WORLD | Le style qui te définit</title>
-
+<meta name="description" content="DEEPS WORLD — Le style qui te définit.">
+<title>DEEPS WORLD | Boutique officielle</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --black:#000;
-  --white:#fff;
-  --gold:#fff;
-  --green:#fff;
-  --gray:#161616;
-  --muted:#999;
-  --red:#fff;
+ --bg:#000;--panel:#101010;--panel2:#171717;
+ --white:#fff;--muted:#999;--border:#292929;
+ --green:#20c767;--red:#e64c4c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:#000;color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button,select,input{font:inherit}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:75px}
+button,input,select{font:inherit}
 button{cursor:pointer}
-img{max-width:100%}
-.container{width:92%;max-width:1450px;margin:auto}
-
-/* HEADER */
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%}
+.container{width:94%;max-width:1250px;margin:auto}
 header{
-  position:sticky;top:0;z-index:999;
-  background:rgba(0,0,0,.96);
-  border-bottom:1px solid #222;
-  backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:100;
+ background:#050505f5;border-bottom:1px solid var(--border);
+ backdrop-filter:blur(15px)
 }
-.nav{
-  min-height:75px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo{font-size:23px;font-weight:1000;letter-spacing:3px}
-.logo span{color:#fff}
-.navlinks{display:flex;align-items:center;gap:30px}
-.navlinks a{font-size:13px;text-transform:uppercase;letter-spacing:1px}
-.navlinks a:hover{color:#aaa}
+.topbar{height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:1000;letter-spacing:2px}
+.logo span{color:#aaa}
 .header-actions{display:flex;align-items:center;gap:10px}
-.whatsapp-btn{
-  background:#fff;color:#000;font-weight:900;
-  border:0;padding:12px 16px;border-radius:5px;
+.icon-btn{
+ background:#171717;color:white;border:1px solid #333;
+ width:39px;height:39px;border-radius:50%;font-size:17px;
+ position:relative
 }
-.menu-btn{
-  display:none;background:none;color:white;border:1px solid #444;
-  padding:9px 12px;border-radius:5px;font-size:22px;
+.dot{
+ position:absolute;right:-2px;top:-3px;background:#fff;color:#000;
+ border-radius:20px;font-size:9px;padding:3px 5px;font-weight:bold
 }
-
-/* HERO */
+.login-btn{background:white;color:black;border:0;padding:11px 13px;font-size:11px;font-weight:bold;border-radius:4px}
+.brand-sub{font-size:10px;color:#888;letter-spacing:2px}
+main{min-height:65vh}
+.view{display:none}
+.view.active{display:block}
+.page-title{font-size:27px;font-weight:900;margin:27px 0 8px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:22px}
 .hero{
-  min-height:560px;position:relative;
-  display:flex;align-items:center;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.5),rgba(0,0,0,.2)),
-    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78a?auto=format&fit=crop&w=1400&q=70')
-    center 40%/cover;
+ min-height:380px;display:flex;align-items:center;
+ background:linear-gradient(90deg,#000 5%,#000b 50%,#0003),
+ url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78a?auto=format&fit=crop&w=1400&q=80') center/cover;
+ padding:40px 5%
 }
-.hero-content{padding:80px 0;max-width:750px}
-.hero-tag{
-  color:#fff;letter-spacing:5px;font-size:13px;
-  font-weight:bold;margin-bottom:22px;
+.hero-content{max-width:600px}
+.hero small{letter-spacing:4px;color:#ccc}
+.hero h1{font-size:clamp(40px,8vw,75px);line-height:.98;margin:20px 0}
+.hero p{color:#ddd;line-height:1.7;margin-bottom:25px}
+.primary,.secondary{
+ border:0;padding:13px 18px;font-weight:900;border-radius:3px
 }
-.hero h1{
-  font-size:clamp(40px,8vw,90px);
-  line-height:.95;font-weight:1000;
-  letter-spacing:-3px;margin-bottom:25px;
+.primary{background:white;color:black}
+.secondary{background:#171717;color:white;border:1px solid #444}
+.section{padding:24px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.section-head h2{font-size:21px}
+.see-all{background:none;color:#bbb;border:0;font-size:12px}
+.category-row{display:flex;gap:9px;overflow:auto;padding:5px 0 16px}
+.chip{white-space:nowrap;padding:10px 15px;background:#151515;color:#ccc;border:1px solid #333;border-radius:30px;font-size:12px}
+.chip.active{background:white;color:black;border-color:white}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.filters input,.filters select,.field{
+ background:#151515;color:white;border:1px solid #333;padding:13px;border-radius:4px;min-width:0
 }
-.hero h1 span{color:#fff}
-.hero p{color:#ddd;font-size:18px;line-height:1.6;margin-bottom:30px}
-.btn-gold{
-  display:inline-block;background:#fff;color:#000;
-  padding:16px 25px;font-weight:900;letter-spacing:1px;
-  border:0;border-radius:3px;
+.filters input{flex:1}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:#101010;border:1px solid #252525;min-width:0;overflow:hidden}
+.media{position:relative;aspect-ratio:4/5;background:#191919;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.stock{position:absolute;top:9px;left:9px;background:white;color:black;padding:7px;font-size:9px;font-weight:bold}
+.stock.out{background:black;color:white;border:1px solid white}
+.product-info{padding:12px}
+.cat{color:#aaa;text-transform:uppercase;font-size:10px;letter-spacing:1px}
+.product h3{font-size:15px;margin:8px 0}
+.description{font-size:11px;color:#aaa;line-height:1.5;min-height:30px}
+.price{font-size:20px;font-weight:900;margin:12px 0 3px}
+.price-fc{font-size:11px;color:#aaa}
+.product select{width:100%;margin-top:8px;padding:9px;background:#080808;color:white;border:1px solid #333}
+.product-actions{display:grid;gap:7px;margin-top:10px}
+.product-actions button{padding:11px 5px;border:1px solid #444;font-size:10px;font-weight:bold}
+.add{background:#080808;color:white}
+.order{background:white;color:black;border:0!important}
+.favorite{position:absolute;right:9px;top:9px;background:#000b;color:white;border:1px solid #555;border-radius:50%;width:34px;height:34px}
+.empty{padding:45px 10px;text-align:center;color:#888;grid-column:1/-1}
+.post{background:#101010;border:1px solid #292929;margin-bottom:17px;border-radius:7px;overflow:hidden}
+.post-head{padding:14px;display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:white;color:black;display:grid;place-items:center;font-weight:1000}
+.post-head small{display:block;color:#888;margin-top:4px}
+.post-content{padding:0 14px 14px;color:#ddd;font-size:14px;line-height:1.7}
+.post-media img,.post-media video{width:100%;max-height:500px;object-fit:contain;background:#080808;display:block}
+.post-actions{padding:12px 14px;border-top:1px solid #292929;display:flex;justify-content:space-between;color:#aaa;font-size:12px}
+.cart-box,.profile-box{background:#101010;border:1px solid #292929;padding:17px;border-radius:6px}
+.cart-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #292929}
+.cart-item img{width:65px;height:80px;object-fit:cover}
+.cart-info{flex:1;min-width:0}
+.cart-info h4{font-size:13px;margin-bottom:7px}
+.cart-info p{color:#aaa;font-size:12px;margin-bottom:6px}
+.cart-controls{display:flex;gap:8px;align-items:center}
+.cart-controls button{background:#222;color:white;border:1px solid #444;padding:5px 10px}
+.total{font-size:22px;font-weight:bold;padding:20px 0}
+.full{width:100%;margin-top:10px}
+.notice{padding:14px;background:#151515;border:1px solid #333;margin-bottom:10px;font-size:13px;line-height:1.6}
+.profile-avatar{width:65px;height:65px;border-radius:50%;background:white;color:black;display:grid;place-items:center;font-size:25px;font-weight:bold;margin-bottom:15px}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;z-index:200;
+ background:#080808;border-top:1px solid #292929;
+ display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom))
 }
-.btn-gold:hover{background:#ddd}
-
-/* FEATURES */
-.features{padding:75px 0}
-.section-title{
-  font-size:clamp(28px,4vw,45px);font-weight:900;
-  margin-bottom:35px;
+.nav-item{flex:1;background:none;border:0;color:#888;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav-item strong{font-size:20px}
+.nav-item.active{color:white}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:white;color:black;padding:13px 18px;border-radius:5px;display:none;z-index:500;font-size:13px;font-weight:bold;max-width:90%}
+footer{text-align:center;border-top:1px solid #292929;padding:25px 10px;color:#888;font-size:12px;margin-top:30px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:400;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:#111;border:1px solid #444;padding:22px;width:100%;max-width:450px;border-radius:7px;max-height:90vh;overflow:auto}
+.modal-box h2{margin-bottom:15px}
+.modal-box input{width:100%;margin:8px 0}
+.close{float:right;background:none;border:0;color:white;font-size:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-info{padding:9px}
+ .product h3{font-size:13px}
+ .price{font-size:17px}
+ .hero{min-height:330px}
+ .page-title{font-size:23px}
+ .login-btn{font-size:9px;padding:10px 8px}
 }
-.section-title span{color:#fff}
-.feature-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
-.feature{
-  border:1px solid #242424;padding:25px 20px;background:#090909;
-  transition:.3s;
-}
-.feature:hover{border-color:#fff;transform:translateY(-4px)}
-.feature-icon{font-size:30px;margin-bottom:15px}
-.feature h3{margin-bottom:10px}
-.feature p{font-size:13px;color:var(--muted);line-height:1.6}
-
-/* CATALOG */
-.catalog{padding:50px 0 100px}
-.catalog-top{
-  display:flex;justify-content:space-between;align-items:end;
-  gap:20px;flex-wrap:wrap;margin-bottom:30px;
-}
-.catalog-top p{color:var(--muted);margin-top:10px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters select,.filters input{
-  background:#111;border:1px solid #333;color:white;
-  padding:13px;border-radius:4px;min-width:150px;
-}
-.filters input{flex:1;min-width:180px}
-.category-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.category-btn{
-  background:#111;border:1px solid #333;color:#ddd;
-  padding:10px 15px;border-radius:30px;font-size:12px;
-}
-.category-btn.active,.category-btn:hover{
-  background:#fff;color:black;border-color:#fff;
-}
-.product-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:22px;
-}
-.product{
-  background:#0b0b0b;border:1px solid #1d1d1d;
-  min-width:0;position:relative;transition:.3s;
-}
-.product:hover{border-color:#555}
-.product-img-wrap{
-  position:relative;background:#151515;overflow:hidden;
-  aspect-ratio:4/5;
-}
-.product-img{
-  width:100%;height:100%;object-fit:contain;
-  display:block;transition:transform .4s;
-}
-.product:hover .product-img{transform:scale(1.04)}
-.stock-badge{
-  position:absolute;top:12px;left:12px;
-  background:#fff;color:#000;
-  font-weight:bold;font-size:10px;padding:8px;
-}
-.stock-badge.out{background:#000;color:white;border:1px solid white}
-.product-info{padding:15px}
-.product-category{
-  color:#fff;font-size:10px;letter-spacing:2px;
-  text-transform:uppercase;margin-bottom:8px;
-}
-.product-name{font-size:17px;font-weight:bold;margin-bottom:8px}
-.product-description{
-  font-size:12px;color:#aaa;line-height:1.5;margin-bottom:10px;
-}
-.product-material,.product-stock{font-size:11px;color:#999;margin-bottom:8px}
-.price{font-size:22px;color:#fff;font-weight:900;margin:12px 0 4px}
-.price-fc{font-size:12px;color:#ccc;margin-bottom:12px}
-.product-select{
-  width:100%;background:#111;color:white;
-  border:1px solid #333;padding:11px;
-  margin:5px 0;border-radius:3px;
-}
-.product-select:focus{border-color:#fff}
-.product-buttons{display:grid;gap:8px;margin-top:12px}
-.add-btn{
-  background:#000;color:white;border:1px solid #555;
-  padding:13px 8px;font-weight:900;font-size:12px;
-}
-.add-btn:hover{border-color:#fff;color:#fff}
-.order-btn{
-  background:#fff;color:#000;border:0;
-  padding:13px 8px;font-weight:900;font-size:11px;
-}
-.order-btn:disabled,.add-btn:disabled{opacity:.4;cursor:not-allowed}
-.empty{grid-column:1/-1;text-align:center;padding:50px;color:#888}
-
-/* CART */
-.cart-section{padding:60px 0;border-top:1px solid #222}
-.cart-box{background:#0c0c0c;border:1px solid #242424;padding:20px}
-.cart-item{
-  display:flex;gap:15px;align-items:center;
-  border-bottom:1px solid #222;padding:15px 0;
-}
-.cart-item img{width:75px;height:90px;object-fit:contain;background:#151515}
-.cart-item-info{flex:1;min-width:0}
-.cart-item-info h4{margin-bottom:7px;font-size:14px}
-.cart-item-info p{font-size:12px;color:#aaa;margin-bottom:4px}
-.cart-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cart-controls button{
-  padding:7px 10px;background:#111;border:1px solid #444;color:white;
-}
-.cart-controls .remove{color:#fff}
-.cart-total{padding:20px 0;font-size:22px;font-weight:bold;color:#fff}
-.cart-order{
-  background:#fff;color:#000;border:0;
-  padding:16px;width:100%;font-weight:900;
-}
-.cart-order:disabled{opacity:.4;cursor:not-allowed}
-.cart-empty{color:#888;padding:20px 0}
-
-/* REVIEWS */
-.reviews{padding:65px 0;background:#080808}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review{border:1px solid #222;padding:25px}
-.review-stars{color:#fff;font-size:20px;margin-bottom:12px}
-.review p{color:#bbb;line-height:1.7;font-size:14px}
-.review h4{margin-top:15px}
-
-/* CONTACT */
-.contact{padding:80px 0;text-align:center}
-.contact p{color:#aaa;margin:15px 0 25px;line-height:1.7}
-.contact-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-
-/* FOOTER */
-footer{border-top:1px solid #222;background:#050505;padding:45px 0 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-footer p{font-size:13px;color:#999;line-height:1.7;margin-top:15px}
-footer h3{margin-bottom:15px}
-footer ul{list-style:none}
-footer li{margin:12px 0;font-size:13px;color:#aaa}
-footer li a:hover{color:#fff}
-.socials{display:flex;gap:15px;margin-top:20px}
-.social{
-  display:flex;align-items:center;justify-content:center;
-  width:48px;height:48px;border:1px solid #333;
-  border-radius:50%;font-size:20px;
-}
-.social:hover{border-color:#fff;transform:translateY(-3px)}
-.footer-bottom{
-  border-top:1px solid #222;margin-top:35px;
-  padding-top:20px;text-align:center;font-size:12px;color:#666;
-}
-
-/* FLOAT */
-.float-wa{
-  position:fixed;bottom:20px;right:18px;z-index:1000;
-  width:60px;height:60px;border-radius:50%;
-  background:#fff;color:black;
-  display:flex;align-items:center;justify-content:center;
-  font-size:27px;box-shadow:0 5px 20px #0008;
-}
-.toast{
-  position:fixed;bottom:90px;left:50%;
-  transform:translateX(-50%);
-  background:#fff;color:black;
-  padding:13px 20px;font-weight:bold;
-  border-radius:5px;z-index:1001;
-  display:none;max-width:90%;text-align:center;
-}
-.loading{text-align:center;padding:60px;color:#fff}
-.loader{
-  width:40px;height:40px;border:3px solid #222;
-  border-top:3px solid #fff;border-radius:50%;
-  animation:spin 1s linear infinite;margin:20px auto;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-@media(max-width:1000px){
-  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .feature-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:700px){
-  .nav{min-height:65px}
-  .logo{font-size:19px}
-  .menu-btn{display:block}
-  .navlinks{
-    display:none;position:absolute;top:65px;left:0;width:100%;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:#000;border-bottom:1px solid #333;padding:10px 5%;
-  }
-  .navlinks.show{display:flex}
-  .navlinks a{padding:15px 5px;border-bottom:1px solid #222}
-  .header-actions .whatsapp-btn{display:none}
-  .hero{min-height:480px;background-position:center}
-  .hero-content{padding:65px 0}
-  .hero h1{letter-spacing:-1px}
-  .hero p{font-size:15px}
-  .feature-grid{grid-template-columns:repeat(2,1fr)}
-  .features{padding:45px 0}
-  .catalog{padding:35px 0 70px}
-  .catalog-top{align-items:start}
-  .filters select{flex:1}
-  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .product-info{padding:10px}
-  .product-name{font-size:14px}
-  .product-description{font-size:11px}
-  .price{font-size:18px}
-  .product-buttons{gap:6px}
-  .add-btn,.order-btn{font-size:10px;padding:12px 5px}
-  .product-select{padding:9px;font-size:12px}
-  .review-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr}
-  .cart-item{align-items:flex-start}
-  .cart-item img{width:60px;height:75px}
-}
-@media(max-width:360px){
-  .container{width:95%}
-  .product-grid{gap:7px}
-  .product-info{padding:8px}
-  .product-name{font-size:12px}
-  .price{font-size:16px}
-}
+@media(max-width:350px){.logo{font-size:16px}.grid{gap:6px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#accueil">DEEPS <span>WORLD</span></a>
-
-    <nav class="navlinks" id="navlinks">
-      <a href="#accueil">Accueil</a>
-      <a href="#catalogue">Catalogue</a>
-      <a href="#avis">Avis</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="header-actions">
-      <a class="whatsapp-btn" href="https://wa.me/243989506392" target="_blank" rel="noopener">WHATSAPP</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    </div>
+ <div class="container topbar">
+  <div>
+   <div class="logo">DEEPS <span>WORLD</span></div>
+   <div class="brand-sub">LE STYLE QUI TE DÉFINIT</div>
   </div>
+  <div class="header-actions">
+   <button class="icon-btn" onclick="openNotifications()" aria-label="Notifications">♧<span class="dot" id="notifCount" style="display:none">0</span></button>
+   <button class="login-btn" id="loginBtn" onclick="loginGoogle()">G SE CONNECTER</button>
+  </div>
+ </div>
 </header>
 
-<section class="hero" id="accueil">
-  <div class="container hero-content">
-    <div class="hero-tag">DEEPS WORLD • COLLECTION 2026</div>
-    <h1>NOUVELLE<br><span>COLLECTION</span><br>2026</h1>
-    <p>Le style qui te définit. Découvrez un univers de mode, d'élégance et de qualité.</p>
-    <a href="#catalogue" class="btn-gold">VOIR LE CATALOGUE →</a>
+<main class="container">
+
+<!-- ACCUEIL -->
+<section class="view active" id="home">
+ <div class="hero">
+  <div class="hero-content">
+   <small>DEEPS WORLD • COLLECTION 2026</small>
+   <h1>TON STYLE.<br>TON IDENTITÉ.</h1>
+   <p>Découvre les dernières tendances. Mode, élégance et qualité réunies dans un seul univers.</p>
+   <button class="primary" onclick="navigate('catalogue')">DÉCOUVRIR LE CATALOGUE →</button>
   </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>LES CATÉGORIES</h2><button class="see-all" onclick="navigate('catalogue')">Tout voir →</button></div>
+  <div class="category-row" id="homeCategories"></div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>LES NOUVEAUTÉS</h2><button class="see-all" onclick="navigate('catalogue')">Catalogue →</button></div>
+  <div class="grid" id="homeProducts"></div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>ACTUALITÉS DEEPS WORLD</h2></div>
+  <div id="homePosts"><div class="empty">Chargement des publications...</div></div>
+ </div>
 </section>
 
-<section class="features">
-  <div class="container">
-    <h2 class="section-title">POURQUOI <span>NOUS ?</span></h2>
-    <div class="feature-grid">
-      <div class="feature">
-        <div class="feature-icon">✦</div>
-        <h3>Qualité Premium</h3>
-        <p>Des articles sélectionnés avec attention pour vous offrir style, qualité et confort.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🚀</div>
-        <h3>Livraison Rapide</h3>
-        <p>Nous facilitons vos commandes et la livraison selon votre localisation.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">◆</div>
-        <h3>Prix Juste</h3>
-        <p>Une expérience de mode accessible avec un rapport qualité-prix réfléchi.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">★</div>
-        <h3>+500 Clients Satisfaits</h3>
-        <p>Une ambition : faire de chaque achat une expérience agréable.</p>
-      </div>
-    </div>
-  </div>
+<!-- CATALOGUE -->
+<section class="view" id="catalogue">
+ <h1 class="page-title">CATALOGUE</h1>
+ <p class="subtitle">Explore tous nos articles et trouve ton prochain style.</p>
+ <div class="category-row" id="catalogCategories"></div>
+ <div class="filters">
+  <input id="search" type="search" placeholder="⌕ Rechercher un article...">
+  <select id="sort">
+   <option value="new">Nouveautés</option>
+   <option value="asc">Prix croissant</option>
+   <option value="desc">Prix décroissant</option>
+  </select>
+ </div>
+ <div class="grid" id="allProducts"></div>
 </section>
 
-<section class="catalog" id="catalogue">
-  <div class="container">
-    <div class="catalog-top">
-      <div>
-        <h2 class="section-title">NOTRE <span>CATALOGUE</span></h2>
-        <p>Découvrez les pièces qui définissent votre style.</p>
-      </div>
-      <div id="productCount" style="color:#fff;font-size:13px">Chargement...</div>
-    </div>
-
-    <div class="category-row" id="categoryRow"></div>
-
-    <div class="filters">
-      <input type="search" id="searchInput" placeholder="🔎 Rechercher un produit...">
-      <select id="sortSelect">
-        <option value="new">Nouveautés</option>
-        <option value="asc">Prix croissant</option>
-        <option value="desc">Prix décroissant</option>
-      </select>
-    </div>
-
-    <div id="products" class="product-grid">
-      <div class="empty">
-        <div class="loader"></div>
-        Chargement de la collection...
-      </div>
-    </div>
-  </div>
+<!-- MARKET -->
+<section class="view" id="market">
+ <h1 class="page-title">MARKET</h1>
+ <p class="subtitle">Tous les articles disponibles chez DEEPS WORLD.</p>
+ <div class="notice">Découvrez les articles, choisissez votre taille et votre couleur, puis commandez directement.</div>
+ <div class="grid" id="marketProducts"></div>
 </section>
 
-<section class="cart-section" id="panier">
-  <div class="container">
-    <h2 class="section-title">MON <span>PANIER</span> 🛒</h2>
-    <div class="cart-box">
-      <div id="cartItems"></div>
-      <div id="cartSummary"></div>
-      <button class="cart-order" id="cartOrder" disabled>💬 COMMANDER TOUT LE PANIER SUR WHATSAPP</button>
-    </div>
-  </div>
+<!-- FAVORIS -->
+<section class="view" id="favorites">
+ <h1 class="page-title">MES FAVORIS ♥</h1>
+ <p class="subtitle">Retrouve les articles que tu as enregistrés.</p>
+ <div class="grid" id="favoriteProducts"></div>
 </section>
 
-<section class="reviews" id="avis">
-  <div class="container">
-    <h2 class="section-title">L'EXPÉRIENCE <span>DEEPS WORLD</span></h2>
-    <div class="review-grid">
-      <div class="review">
-        <div class="review-stars">★★★★★</div>
-        <p>La mode, le style et la qualité, c'est ce que nous voulons offrir à chaque client.</p>
-        <h4>DEEPS WORLD</h4>
-      </div>
-      <div class="review">
-        <div class="review-stars">★★★★★</div>
-        <p>Notre priorité est de vous accompagner dans le choix de vos articles et vos commandes.</p>
-        <h4>Notre engagement</h4>
-      </div>
-      <div class="review">
-        <div class="review-stars">★★★★★</div>
-        <p>Le style qui te définit. Rejoignez l'univers DEEPS WORLD.</p>
-        <h4>Notre vision</h4>
-      </div>
-    </div>
-  </div>
+<!-- PANIER -->
+<section class="view" id="cart">
+ <h1 class="page-title">MON PANIER 🛒</h1>
+ <p class="subtitle">Vérifie tes articles avant de commander.</p>
+ <div class="cart-box">
+  <div id="cartItems"></div>
+  <div id="cartSummary"></div>
+  <button class="primary full" id="cartOrder" onclick="orderCart()">COMMANDER SUR WHATSAPP</button>
+ </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="container">
-    <h2 class="section-title">CONTACTEZ <span>NOUS</span></h2>
-    <p>DEEPS WORLD<br>République Démocratique du Congo<br>Bukavu, Sud-Kivu</p>
-    <div class="contact-buttons">
-      <a class="btn-gold" href="https://wa.me/243989506392" target="_blank" rel="noopener">CONTACT WHATSAPP</a>
-      <a class="btn-gold" href="https://www.facebook.com/profile.php?id=61590656493591" target="_blank" rel="noopener">FACEBOOK</a>
-      <a class="btn-gold" href="https://www.instagram.com/deeps_world_officiel?dmpr=dWRxM3RvcTJhNG95" target="_blank" rel="noopener">INSTAGRAM</a>
-    </div>
-  </div>
+<!-- NOTIFICATIONS -->
+<section class="view" id="notifications">
+ <h1 class="page-title">NOTIFICATIONS</h1>
+ <p class="subtitle">Les dernières nouvelles de DEEPS WORLD.</p>
+ <div id="notificationList"></div>
 </section>
+
+<!-- PROFIL -->
+<section class="view" id="profile">
+ <h1 class="page-title">MON COMPTE</h1>
+ <p class="subtitle">Connecte-toi facultativement pour suivre les actualités.</p>
+ <div class="profile-box" id="profileContent">
+  <div class="profile-avatar">D</div>
+  <h3>Bienvenue chez DEEPS WORLD</h3>
+  <p class="subtitle">Tu peux utiliser la boutique sans créer de compte.</p>
+  <button class="primary full" onclick="loginGoogle()">CONTINUER AVEC GOOGLE</button>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="contact">
+ <h1 class="page-title">CONTACT</h1>
+ <p class="subtitle">Nous sommes à ton écoute.</p>
+ <div class="notice">
+  <h3>DEEPS WORLD</h3><br>
+  République Démocratique du Congo<br>
+  Bukavu, Sud-Kivu<br>
+  +243 989 506 392<br><br>
+  <a href="mailto:deepsworld.cd@gmail.com">deepsworld.cd@gmail.com</a>
+ </div>
+ <button class="primary full" onclick="window.open(WHATSAPP,'_blank')">CONTACT WHATSAPP</button>
+ <button class="secondary full" onclick="window.open(FACEBOOK,'_blank')">FACEBOOK</button>
+ <button class="secondary full" onclick="window.open(INSTAGRAM,'_blank')">INSTAGRAM</button>
+</section>
+
+</main>
 
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="logo">DEEPS <span>WORLD</span></div>
-        <p>Le style qui te définit.<br>Mode, élégance et qualité.</p>
-        <div class="socials">
-          <a class="social" href="https://wa.me/243989506392" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
-          <a class="social" href="https://www.facebook.com/profile.php?id=61590656493591" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-          <a class="social" href="https://www.instagram.com/deeps_world_officiel?dmpr=dWRxM3RvcTJhNG95" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-        </div>
-      </div>
-      <div>
-        <h3>Navigation</h3>
-        <ul>
-          <li><a href="#accueil">Accueil</a></li>
-          <li><a href="#catalogue">Catalogue</a></li>
-          <li><a href="#panier">Mon panier</a></li>
-          <li><a href="#avis">Avis</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Informations</h3>
-        <ul>
-          <li>Bukavu, Sud-Kivu</li>
-          <li>République Démocratique du Congo</li>
-          <li><a href="https://wa.me/243989506392">+243 989 506 392</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © <span id="year"></span> DEEPS WORLD — Le style qui te définit.
-    </div>
-  </div>
+ <div class="logo">DEEPS <span>WORLD</span></div>
+ <p>Le style qui te définit.<br>Bukavu, Sud-Kivu — RDC</p>
+ <p>© <span id="year"></span> DEEPS WORLD. Tous droits réservés.</p>
 </footer>
 
-<a class="float-wa" href="https://wa.me/243989506392" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+<nav class="bottom-nav">
+ <button class="nav-item active" data-view="home" onclick="navigate('home')"><strong>⌂</strong>Accueil</button>
+ <button class="nav-item" data-view="catalogue" onclick="navigate('catalogue')"><strong>▦</strong>Catalogue</button>
+ <button class="nav-item" data-view="market" onclick="navigate('market')"><strong>◈</strong>Market</button>
+ <button class="nav-item" data-view="favorites" onclick="navigate('favorites')"><strong>♥</strong>Favoris</button>
+ <button class="nav-item" data-view="cart" onclick="navigate('cart')"><strong>🛒</strong>Panier</button>
+ <button class="nav-item" data-view="profile" onclick="navigate('profile')"><strong>♙</strong>Compte</button>
+</nav>
+
 <div class="toast" id="toast"></div>
 
+<div class="modal" id="notificationModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeNotifications()">×</button>
+  <h2>Notifications DEEPS</h2>
+  <p class="subtitle">Connecte-toi pour associer ton compte Google aux actualités de la boutique.</p>
+  <button class="primary full" onclick="loginGoogle()">CONTINUER AVEC GOOGLE</button>
+  <button class="secondary full" onclick="closeNotifications()">FERMER</button>
+ </div>
+</div>
+
 <script>
-/* =========================================================
-   CONFIGURATION SUPABASE
-   Remplace les 2 valeurs ci-dessous par celles de ton projet.
-========================================================= */
-const SUPABASE_URL = "https://ojmxflgktmdghorcqntl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_2PR0zlEiaMd9D5tuY_ppBg_I5Rlu41h";
+/* ================= CONFIGURATION ================= */
 
-/* Taux de conversion indicatif.
-   1 USD = taux FC affiché.
-*/
-const USD_TO_FC = 2850;
+const SUPABASE_URL="https://ojmxflgktmdghorcqntl.supabase.co";
+const SUPABASE_KEY="sb_publishable_2PR0zlEiaMd9D5tuY_ppBg_I5Rlu41h";
 
-const WHATSAPP = "https://wa.me/243989506392";
-const INSTAGRAM = "https://www.instagram.com/deeps_world_officiel?dmpr=dWRxM3RvcTJhNG95";
-const FACEBOOK = "https://www.facebook.com/profile.php?id=61590656493591";
+const WHATSAPP="https://wa.me/243989506392";
+const FACEBOOK="https://www.facebook.com/profile.php?id=61590656493591";
+const INSTAGRAM="https://www.instagram.com/deeps_world_officiel?dmpr=dWRxM3RvcTJhNG95";
+const USD_TO_FC=2850;
 
-let db = null;
-let products = [];
-let cart = JSON.parse(localStorage.getItem("deeps_cart") || "[]");
-let selectedCategory = "Tous";
-let searchTerm = "";
-let sortMode = "new";
+let db=null;
+let products=[];
+let posts=[];
+let cart=JSON.parse(localStorage.getItem("deeps_cart")||"[]");
+let favorites=JSON.parse(localStorage.getItem("deeps_favorites")||"[]");
+let currentUser=null;
+let category="Tous";
+let searchTerm="";
+let sortMode="new";
+let notifications=[];
 
-const categories = [
-  "Tous","T-Shirts","Vestes","Hoodies","Jeans",
-  "Chaussures","Accessoires","Montres"
+const DEMO=[
+ {id:"d1",name:"T-Shirt Urban Premium",category:"T-Shirts",description:"T-shirt urbain minimaliste.",price:25,stock:12,material:"Coton premium",sizes:["S","M","L","XL"],colors:["Noir","Blanc"],image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=70"},
+ {id:"d2",name:"Hoodie Street",category:"Hoodies",description:"Hoodie moderne et confortable.",price:40,stock:8,material:"Coton et polyester",sizes:["S","M","L","XL"],colors:["Noir","Gris"],image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=70"},
+ {id:"d3",name:"Veste Classic",category:"Vestes",description:"Veste élégante.",price:55,stock:5,material:"Textile",sizes:["M","L","XL"],colors:["Noir","Beige"],image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=70"},
+ {id:"d4",name:"Jeans Denim",category:"Jeans",description:"Jean moderne et durable.",price:35,stock:10,material:"Denim",sizes:["S","M","L","XL"],colors:["Bleu","Noir"],image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=70"},
+ {id:"d5",name:"Sneakers Street",category:"Chaussures",description:"Sneakers confortables.",price:60,stock:7,material:"Textile",sizes:["40","41","42","43"],colors:["Blanc","Noir"],image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=70"},
+ {id:"d6",name:"Montre Elite",category:"Montres",description:"Montre élégante.",price:75,stock:4,material:"Acier",sizes:["Unique"],colors:["Noir","Or"],image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=70"}
 ];
 
-const demoProducts = [
- {
-  id:"demo1",name:"T-Shirt Urban Premium",description:"T-shirt urbain au style minimaliste.",
-  category:"T-Shirts",material:"Coton premium",sizes:["S","M","L","XL","2XL"],
-  colors:["Noir","Blanc"],stock:12,price:25,
-  image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-01"
- },
- {
-  id:"demo2",name:"Hoodie Street",description:"Hoodie moderne et confortable.",
-  category:"Hoodies",material:"Coton et polyester",sizes:["S","M","L","XL","2XL"],
-  colors:["Noir","Gris"],stock:8,price:40,
-  image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-02"
- },
- {
-  id:"demo3",name:"Veste Classic",description:"Veste élégante pour toutes les saisons.",
-  category:"Vestes",material:"Textile mélangé",sizes:["M","L","XL","2XL"],
-  colors:["Noir","Beige"],stock:5,price:55,
-  image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-03"
- },
- {
-  id:"demo4",name:"Jeans Denim",description:"Jean denim moderne et durable.",
-  category:"Jeans",material:"Denim",sizes:["S","M","L","XL","2XL"],
-  colors:["Bleu","Noir"],stock:10,price:35,
-  image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-04"
- },
- {
-  id:"demo5",name:"Sneakers Street",description:"Sneakers confortables et stylées.",
-  category:"Chaussures",material:"Textile et synthétique",sizes:["40","41","42","43","44"],
-  colors:["Blanc","Noir"],stock:7,price:60,
-  image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-05"
- },
- {
-  id:"demo6",name:"Montre Elite",description:"Montre au design élégant.",
-  category:"Montres",material:"Acier et verre",sizes:["Unique"],
-  colors:["Noir","Or"],stock:4,price:75,
-  image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=65",
-  created_at:"2026-11-06"
- }
-];
-
-function formatFC(value){
- return new Intl.NumberFormat("fr-FR").format(Math.round(value))+" FC";
-}
-
-function safeArray(value,fallback){
- if(Array.isArray(value))return value;
- if(typeof value==="string"){
-  try{
-   const parsed=JSON.parse(value);
-   if(Array.isArray(parsed))return parsed;
-  }catch(e){
-   return value.split(",").map(x=>x.trim()).filter(Boolean);
-  }
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function array(v,fallback=["Unique"]){
+ if(Array.isArray(v))return v;
+ if(typeof v==="string"){
+  try{const a=JSON.parse(v);if(Array.isArray(a))return a}catch(e){}
+  return v.split(",").map(x=>x.trim()).filter(Boolean);
  }
  return fallback;
 }
-
-function normalizeProduct(p){
+function money(n){return Number(n||0).toFixed(2)+" $"}
+function fc(n){return new Intl.NumberFormat("fr-FR").format(Math.round(n))+" FC"}
+function toast(s){
+ $("toast").textContent=s;$("toast").style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>$("toast").style.display="none",2500);
+}
+function normalize(p){
  return {
   ...p,
-  id:p.id ?? ("product_"+Math.random().toString(36).slice(2)),
-  name:p.nom ?? p.name ?? "Produit",
-  description:p.description ?? "",
-  category:p.categorie ?? p.category ?? "Accessoires",
-  material:p.matiere ?? p.material ?? "Non précisée",
-  sizes:safeArray(p.tailles ?? p.sizes,["Unique"]),
-  colors:safeArray(p.couleurs ?? p.colors,["Non précisée"]),
-  stock:Number(p.stock ?? p.stock_restant ?? 0),
-  price:Number(p.prix ?? p.price ?? 0),
-  image:p.photo ?? p.image ?? p.image_url ?? "",
-  created_at:p.created_at ?? ""
+  id:p.id??("x"+Math.random()),
+  name:p.nom??p.name??"Article",
+  category:p.categorie??p.category??"Accessoires",
+  description:p.description??"",
+  price:Number(p.prix??p.price??0),
+  stock:Number(p.stock??p.stock_restant??0),
+  material:p.matiere??p.material??"Non précisée",
+  sizes:array(p.tailles??p.sizes),
+  colors:array(p.couleurs??p.colors),
+  image:p.photo??p.image??p.image_url??"",
+  video:p.video_url??p.video??"",
+  media_type:p.media_type??""
  };
 }
-
-function escapeHTML(str){
- return String(str??"").replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+function mediaHTML(p){
+ const video=p.video||((p.media_type==="video")?p.image:"");
+ if(video){
+  return `<video controls playsinline preload="metadata" poster="${esc(p.image)}"><source src="${esc(video)}" type="video/mp4">Votre navigateur ne peut pas lire cette vidéo.</video>`;
+ }
+ return `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/600x750/111/fff?text=DEEPS+WORLD'">`;
 }
 
-function imageFallback(img){
- img.onerror=null;
- img.src="https://placehold.co/600x750/111111/FFFFFF?text=DEEPS+WORLD";
+/* ================= NAVIGATION ================= */
+
+function navigate(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ const target=$(name);
+ if(target)target.classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ if(name==="favorites")renderFavorites();
+ if(name==="cart")renderCart();
+ if(name==="profile")renderProfile();
+ if(name==="notifications")renderNotifications();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openNotifications(){
+ navigate("notifications");
+}
+function closeNotifications(){
+ $("notificationModal").classList.remove("show");
 }
 
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.style.display="none",2500);
-}
+/* ================= AUTHENTIFICATION GOOGLE ================= */
 
-/* VISITE ANONYME */
-async function registerVisit(){
- if(!db)return;
+async function loginGoogle(){
+ if(!db){toast("Connexion au serveur indisponible.");return}
  try{
-  await db.from("visites").insert({source:"boutique"});
- }catch(e){
-  console.warn("Enregistrement de visite impossible",e.message);
+  const {error}=await db.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:window.location.origin}
+  });
+  if(error)throw error;
+ }catch(e){toast("Connexion Google impossible : "+e.message)}
+}
+async function logout(){
+ if(!db)return;
+ await db.auth.signOut();
+ toast("Déconnexion effectuée.");
+}
+function renderProfile(){
+ const box=$("profileContent");
+ if(!currentUser){
+  box.innerHTML=`
+   <div class="profile-avatar">D</div>
+   <h3>Bienvenue chez DEEPS WORLD</h3>
+   <p class="subtitle">La connexion est facultative. Tu peux commander sans compte.</p>
+   <button class="primary full" onclick="loginGoogle()">CONTINUER AVEC GOOGLE</button>`;
+ }else{
+  const name=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"Client DEEPS";
+  const email=currentUser.email||"";
+  box.innerHTML=`
+   <div class="profile-avatar">${esc(name.charAt(0).toUpperCase())}</div>
+   <h3>${esc(name)}</h3>
+   <p class="subtitle">${esc(email)}</p>
+   <div class="notice">Ton compte Google est connecté.</div>
+   <div class="notice">Tu peux continuer à utiliser la boutique sans mot de passe supplémentaire.</div>
+   <button class="secondary full" onclick="logout()">SE DÉCONNECTER</button>`;
  }
 }
 
-/* PRODUITS */
-async function loadProducts(){
- const container=document.getElementById("products");
- let loaded=false;
+/* ================= PRODUITS ================= */
 
+async function loadProducts(){
+ let ok=false;
  if(db){
   try{
-   const {data,error}=await db.from("produits")
-    .select("*").order("created_at",{ascending:false});
+   const {data,error}=await db.from("produits").select("*").order("created_at",{ascending:false});
    if(error)throw error;
-   if(data && data.length){
-    products=data.map(normalizeProduct);
-    loaded=true;
-   }
-  }catch(e){
-   console.warn("Supabase produits:",e.message);
-  }
+   if(data){products=data.map(normalize);ok=true}
+  }catch(e){console.warn("Chargement produits:",e.message)}
  }
+ if(!ok)products=DEMO.map(normalize);
+ renderAll();
+}
 
- if(!loaded){
-  products=demoProducts.map(normalizeProduct);
- }
- renderCategories();
+function categoriesList(){
+ return ["Tous",...new Set(products.map(p=>p.category).filter(Boolean))];
+}
+function renderCategoryButtons(){
+ const html=categoriesList().map(c=>
+  `<button class="chip ${category===c?"active":""}" onclick="chooseCategory('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`
+ ).join("");
+ $("catalogCategories").innerHTML=html;
+ $("homeCategories").innerHTML=categoriesList().filter(x=>x!=="Tous").map(c=>
+  `<button class="chip" onclick="chooseCategory('${esc(c).replace(/'/g,"\\'")}');navigate('catalogue')">${esc(c)}</button>`
+ ).join("");
+}
+function chooseCategory(c){
+ category=c;
+ renderCategoryButtons();
  renderProducts();
 }
-
-function renderCategories(){
- const row=document.getElementById("categoryRow");
- row.innerHTML=categories.map(cat=>`
-  <button class="category-btn ${selectedCategory===cat?"active":""}"
-   data-category="${escapeHTML(cat)}">${escapeHTML(cat)}</button>
- `).join("");
-
- row.querySelectorAll("button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   selectedCategory=btn.dataset.category;
-   renderCategories();
-   renderProducts();
-  });
- });
-}
-
-function getFilteredProducts(){
+function filtered(){
  let list=products.filter(p=>{
-  const catMatch=selectedCategory==="Tous" ||
-   p.category.toLowerCase()===selectedCategory.toLowerCase();
-  const text=[p.name,p.description,p.category,p.material].join(" ").toLowerCase();
-  return catMatch && text.includes(searchTerm.toLowerCase());
+  const match=category==="Tous"||p.category.toLowerCase()===category.toLowerCase();
+  const text=[p.name,p.category,p.description,p.material].join(" ").toLowerCase();
+  return match&&text.includes(searchTerm.toLowerCase());
  });
-
  if(sortMode==="asc")list.sort((a,b)=>a.price-b.price);
  if(sortMode==="desc")list.sort((a,b)=>b.price-a.price);
  if(sortMode==="new")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  return list;
 }
-
-function renderProducts(){
- const container=document.getElementById("products");
- const list=getFilteredProducts();
- document.getElementById("productCount").textContent=list.length+" produit(s)";
-
- if(!list.length){
-  container.innerHTML='<div class="empty">Aucun produit trouvé.</div>';
-  return;
- }
-
- container.innerHTML=list.map(p=>{
-  const sizes=p.sizes.length?p.sizes:["Unique"];
-  const colors=p.colors.length?p.colors:["Non précisée"];
-  const out=p.stock<=0;
-  return `
-   <article class="product" data-id="${escapeHTML(p.id)}">
-    <div class="product-img-wrap">
-     <img class="product-img" src="${escapeHTML(p.image)}"
-      alt="${escapeHTML(p.name)}" loading="lazy" onerror="imageFallback(this)">
-     <div class="stock-badge ${out?"out":""}">
-      ${out?"RUPTURE DE STOCK":"DISPONIBLE"}
-     </div>
-    </div>
-    <div class="product-info">
-     <div class="product-category">${escapeHTML(p.category)}</div>
-     <h3 class="product-name">${escapeHTML(p.name)}</h3>
-     <p class="product-description">${escapeHTML(p.description)}</p>
-     <p class="product-material">Matière : ${escapeHTML(p.material)}</p>
-     <p class="product-stock">${out?"Stock épuisé":"Stock restant : "+p.stock}</p>
-     <div class="price">${p.price.toFixed(2)} $</div>
-     <div class="price-fc">${formatFC(p.price*USD_TO_FC)}</div>
-     <select class="product-select size-select" aria-label="Taille">
-      ${sizes.map(s=>`<option value="${escapeHTML(s)}">Taille : ${escapeHTML(s)}</option>`).join("")}
-     </select>
-     <select class="product-select color-select" aria-label="Couleur">
-      ${colors.map(c=>`<option value="${escapeHTML(c)}">Couleur : ${escapeHTML(c)}</option>`).join("")}
-     </select>
-     <div class="product-buttons">
-      <button class="add-btn" ${out?"disabled":""}>🛒 AJOUTER AU PANIER</button>
-      <button class="order-btn" ${out?"disabled":""}>💬 COMMANDER SUR WHATSAPP</button>
-     </div>
-    </div>
-   </article>
-  `;
- }).join("");
-
- container.querySelectorAll(".product").forEach(card=>{
-  const id=card.dataset.id;
-  const p=products.find(x=>String(x.id)===String(id));
-  if(!p)return;
-
-  card.querySelector(".add-btn").addEventListener("click",()=>{
-   const size=card.querySelector(".size-select").value;
-   const color=card.querySelector(".color-select").value;
-   addToCart(p,size,color);
-  });
-
-  card.querySelector(".order-btn").addEventListener("click",()=>{
-   const size=card.querySelector(".size-select").value;
-   const color=card.querySelector(".color-select").value;
-   orderProduct(p,size,color);
-  });
- });
-}
-
-/* WHATSAPP */
-function orderProduct(p,size,color){
- const message=
- "Bonjour DEEPS WORLD, je veux commander : "+
- p.name+" - Prix : "+p.price+"$ - Taille : "+size+" - Couleur : "+color;
- window.open(WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
-}
-
-/* PANIER */
-function addToCart(p,size,color){
- if(p.stock<=0){
-  showToast("Produit en rupture de stock.");
-  return;
- }
-
- const key=String(p.id)+"|"+size+"|"+color;
- const existing=cart.find(x=>x.key===key);
-
- if(existing){
-  if(existing.qty>=p.stock){
-   showToast("Limite de stock atteinte.");
-   return;
-  }
-  existing.qty++;
- }else{
-  cart.push({
-   key,id:p.id,name:p.name,size,color,
-   price:p.price,image:p.image,qty:1,stock:p.stock
-  });
- }
- saveCart();
- renderCart();
- showToast("Produit ajouté au panier !");
-}
-
-function saveCart(){
- localStorage.setItem("deeps_cart",JSON.stringify(cart));
-}
-
-function renderCart(){
- const box=document.getElementById("cartItems");
- const summary=document.getElementById("cartSummary");
- const button=document.getElementById("cartOrder");
-
- if(!cart.length){
-  box.innerHTML='<div class="cart-empty">Votre panier est vide.</div>';
-  summary.innerHTML="";
-  button.disabled=true;
-  return;
- }
-
- box.innerHTML=cart.map(item=>`
-  <div class="cart-item" data-key="${escapeHTML(item.key)}">
-   <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="imageFallback(this)">
-   <div class="cart-item-info">
-    <h4>${escapeHTML(item.name)}</h4>
-    <p>Taille : ${escapeHTML(item.size)} | Couleur : ${escapeHTML(item.color)}</p>
-    <p>${Number(item.price).toFixed(2)} $</p>
-    <div class="cart-controls">
-     <button class="minus">−</button>
-     <span>${item.qty}</span>
-     <button class="plus">+</button>
-     <button class="remove">Supprimer</button>
-    </div>
+function productCard(p){
+ const out=p.stock<=0;
+ const fav=favorites.includes(String(p.id));
+ return `
+ <article class="product">
+  <div class="media">
+   ${mediaHTML(p)}
+   <span class="stock ${out?"out":""}">${out?"ÉPUISÉ":"DISPONIBLE"}</span>
+   <button class="favorite" onclick="toggleFavorite('${esc(p.id)}')">${fav?"♥":"♡"}</button>
+  </div>
+  <div class="product-info">
+   <div class="cat">${esc(p.category)}</div>
+   <h3>${esc(p.name)}</h3>
+   <p class="description">${esc(p.description)}</p>
+   <div class="price">${money(p.price)}</div>
+   <div class="price-fc">${fc(p.price*USD_TO_FC)}</div>
+   <select class="size" aria-label="Taille">${p.sizes.map(s=>`<option>${esc(s)}</option>`).join("")}</select>
+   <select class="color" aria-label="Couleur">${p.colors.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+   <div class="product-actions">
+    <button class="add" ${out?"disabled":""} onclick="cardAdd(this,'${esc(p.id)}')">AJOUTER AU PANIER</button>
+    <button class="order" ${out?"disabled":""} onclick="cardOrder(this,'${esc(p.id)}')">COMMANDER</button>
    </div>
   </div>
- `).join("");
-
- const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
-
- summary.innerHTML=`
-  <div class="cart-total">
-   TOTAL : ${total.toFixed(2)} $<br>
-   <span style="font-size:14px">${formatFC(total*USD_TO_FC)}</span>
-  </div>
- `;
-
- button.disabled=false;
-
- box.querySelectorAll(".cart-item").forEach(row=>{
-  const key=row.dataset.key;
-  const item=cart.find(x=>x.key===key);
-  if(!item)return;
-
-  row.querySelector(".minus").addEventListener("click",()=>{
-   item.qty--;
-   if(item.qty<=0)cart=cart.filter(x=>x.key!==key);
-   saveCart();renderCart();
-  });
-
-  row.querySelector(".plus").addEventListener("click",()=>{
-   if(item.qty>=item.stock){
-    showToast("Stock maximum atteint.");
-    return;
-   }
-   item.qty++;
-   saveCart();renderCart();
-  });
-
-  row.querySelector(".remove").addEventListener("click",()=>{
-   cart=cart.filter(x=>x.key!==key);
-   saveCart();renderCart();
-  });
- });
+ </article>`;
+}
+function renderProducts(){
+ const html=filtered().map(productCard).join("")||'<div class="empty">Aucun produit trouvé.</div>';
+ $("allProducts").innerHTML=html;
+}
+function renderAll(){
+ renderCategoryButtons();
+ renderProducts();
+ $("homeProducts").innerHTML=products.slice(0,4).map(productCard).join("")||'<div class="empty">Aucun produit disponible.</div>';
+ $("marketProducts").innerHTML=products.map(productCard).join("")||'<div class="empty">Aucun article.</div>';
+}
+function cardAdd(btn,id){
+ const card=btn.closest(".product");
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ addCart(p,card.querySelector(".size").value,card.querySelector(".color").value);
+}
+function cardOrder(btn,id){
+ const card=btn.closest(".product");
+ const p=products.find(x=>String(x.id)===String(id));
+ if(p)orderProduct(p,card.querySelector(".size").value,card.querySelector(".color").value);
+}
+function orderProduct(p,size,color){
+ const msg=`Bonjour DEEPS WORLD, je souhaite commander :
+Article : ${p.name}
+Prix : ${p.price} $
+Taille : ${size}
+Couleur : ${color}`;
+ window.open(WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
 
+/* ================= FAVORIS ================= */
+
+function toggleFavorite(id){
+ id=String(id);
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ localStorage.setItem("deeps_favorites",JSON.stringify(favorites));
+ renderAll();
+ renderFavorites();
+ toast("Favoris mis à jour.");
+}
+function renderFavorites(){
+ const list=products.filter(p=>favorites.includes(String(p.id)));
+ $("favoriteProducts").innerHTML=list.map(productCard).join("")||'<div class="empty">Aucun favori enregistré.</div>';
+}
+
+/* ================= PANIER ================= */
+
+function addCart(p,size,color){
+ if(p.stock<=0){toast("Article indisponible.");return}
+ const key=String(p.id)+"|"+size+"|"+color;
+ const item=cart.find(x=>x.key===key);
+ if(item){
+  if(item.qty>=p.stock){toast("Stock maximum atteint.");return}
+  item.qty++;
+ }else{
+  cart.push({key,id:p.id,name:p.name,size,color,price:p.price,image:p.image,video:p.video,qty:1,stock:p.stock});
+ }
+ saveCart();renderCart();toast("Ajouté au panier !");
+}
+function saveCart(){localStorage.setItem("deeps_cart",JSON.stringify(cart))}
+function renderCart(){
+ $("cartItems").innerHTML=cart.map(i=>`
+ <div class="cart-item">
+  <img src="${esc(i.image||"https://placehold.co/100x120")}" alt="">
+  <div class="cart-info">
+   <h4>${esc(i.name)}</h4>
+   <p>${esc(i.size)} • ${esc(i.color)}</p>
+   <p>${money(i.price)}</p>
+   <div class="cart-controls">
+    <button onclick="changeQty('${esc(i.key)}',-1)">−</button>
+    <span>${i.qty}</span>
+    <button onclick="changeQty('${esc(i.key)}',1)">+</button>
+    <button onclick="removeCart('${esc(i.key)}')">×</button>
+   </div>
+  </div>
+ </div>`).join("")||'<p class="empty">Ton panier est vide.</p>';
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ $("cartSummary").innerHTML=cart.length?`<div class="total">TOTAL : ${money(total)}<br><small style="font-size:12px;color:#aaa">${fc(total*USD_TO_FC)}</small></div>`:"";
+ $("cartOrder").disabled=!cart.length;
+}
+function changeQty(key,n){
+ const item=cart.find(i=>i.key===key);if(!item)return;
+ const p=products.find(x=>String(x.id)===String(item.id));
+ item.qty+=n;
+ if(item.qty<=0){removeCart(key);return}
+ if(p&&item.qty>p.stock){item.qty=p.stock;toast("Stock maximum atteint.")}
+ saveCart();renderCart();
+}
+function removeCart(key){
+ cart=cart.filter(i=>i.key!==key);saveCart();renderCart();
+}
 function orderCart(){
  if(!cart.length)return;
-
- let message="Bonjour DEEPS WORLD, je souhaite commander tout mon panier :\n\n";
-
- cart.forEach((item,i)=>{
-  message+=(i+1)+". "+item.name+
-   " | Taille : "+item.size+
-   " | Couleur : "+item.color+
-   " | Quantité : "+item.qty+
-   " | Prix : "+(item.price*item.qty).toFixed(2)+"$\n";
- });
-
+ let msg="Bonjour DEEPS WORLD, voici ma commande :\n\n";
+ cart.forEach((i,n)=>msg+=`${n+1}. ${i.name} | ${i.size} | ${i.color} | Quantité ${i.qty} | ${money(i.price*i.qty)}\n`);
  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
-
- message+="\nTOTAL : "+total.toFixed(2)+"$";
- message+="\nTOTAL FC : "+formatFC(total*USD_TO_FC);
- message+="\n\nMerci !";
-
- window.open(WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+ msg+=`\nTOTAL : ${money(total)}\nTOTAL FC : ${fc(total*USD_TO_FC)}\nMerci !`;
+ window.open(WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
 
-/* MENU MOBILE */
-document.getElementById("menuBtn").addEventListener("click",()=>{
- document.getElementById("navlinks").classList.toggle("show");
-});
-
-document.querySelectorAll("#navlinks a").forEach(a=>{
- a.addEventListener("click",()=>{
-  document.getElementById("navlinks").classList.remove("show");
- });
-});
-
-/* SEARCH / SORT */
-document.getElementById("searchInput").addEventListener("input",e=>{
- searchTerm=e.target.value;
- renderProducts();
-});
-
-document.getElementById("sortSelect").addEventListener("change",e=>{
- sortMode=e.target.value;
- renderProducts();
-});
-
-document.getElementById("cartOrder").addEventListener("click",orderCart);
-
-/* START */
-document.getElementById("year").textContent=new Date().getFullYear();
-renderCart();
-renderCategories();
-
-async function start(){
- if(SUPABASE_URL.startsWith("https://") &&
-    SUPABASE_KEY!=="MET_TA_CLE_ANON_ICI" &&
-    window.supabase){
+/* ================= PUBLICATIONS ================= */
+/* Table facultative : publications
+   Colonnes utilisées : id, titre, contenu, media_url,
+   media_type, created_at.
+*/
+async function loadPosts(){
+ posts=[];
+ if(db){
   try{
-   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  }catch(e){
-   console.error("Supabase init:",e);
+   const {data,error}=await db.from("publications").select("*").order("created_at",{ascending:false}).limit(30);
+   if(error)throw error;
+   posts=data||[];
+  }catch(e){console.warn("Publications:",e.message)}
+ }
+ renderPosts();
+}
+function postHTML(p){
+ const media=p.media_url||p.video_url||p.photo||"";
+ const type=p.media_type||"";
+ let mediaBlock="";
+ if(media){
+  if(type==="video"||/\.(mp4|webm|ogg)(\?.*)?$/i.test(media)){
+   mediaBlock=`<div class="post-media"><video controls playsinline preload="metadata"><source src="${esc(media)}">Vidéo non prise en charge.</video></div>`;
+  }else{
+   mediaBlock=`<div class="post-media"><img src="${esc(media)}" alt="Publication DEEPS WORLD" loading="lazy"></div>`;
   }
  }
+ return `
+ <article class="post">
+  <div class="post-head"><div class="avatar">D</div><div><b>DEEPS WORLD</b><small>Publication officielle • ${p.created_at?new Date(p.created_at).toLocaleDateString("fr-FR"):"Actualité"}</small></div></div>
+  <div class="post-content">${p.titre?`<b>${esc(p.titre)}</b><br>`:""}${esc(p.contenu||p.description||"Découvrez notre actualité.")}</div>
+  ${mediaBlock}
+  <div class="post-actions"><span>✦ DEEPS WORLD</span><span>Partager : <a href="${WHATSAPP}" target="_blank">WhatsApp</a></span></div>
+ </article>`;
+}
+function renderPosts(){
+ const html=posts.map(postHTML).join("")||'<div class="empty">Les nouvelles publications de DEEPS WORLD apparaîtront ici.</div>';
+ $("homePosts").innerHTML=html;
+ $("notificationList").innerHTML=html;
+ notifications=posts;
+ $("notifCount").textContent=posts.length;
+ $("notifCount").style.display=posts.length?"block":"none";
+}
+function renderNotifications(){
+ $("notificationList").innerHTML=posts.map(postHTML).join("")||'<div class="empty">Aucune nouvelle notification.</div>';
+}
 
- if(db)registerVisit();
+/* ================= RECHERCHE ================= */
+
+$("search").addEventListener("input",e=>{searchTerm=e.target.value;renderProducts()});
+$("sort").addEventListener("change",e=>{sortMode=e.target.value;renderProducts()});
+
+/* ================= DÉMARRAGE ================= */
+
+async function start(){
+ $("year").textContent=new Date().getFullYear();
+ renderCart();
+ if(window.supabase){
+  try{
+   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+   const {data}=await db.auth.getSession();
+   currentUser=data.session?.user||null;
+   db.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user||null;
+    renderProfile();
+   });
+  }catch(e){console.warn(e)}
+ }
+ renderProfile();
  await loadProducts();
+ await loadPosts();
+
+ // Actualisation automatique des publications si Realtime est activé.
+ if(db){
+  db.channel("deeps-publications")
+   .on("postgres_changes",{event:"*",schema:"public",table:"publications"},()=>loadPosts())
+   .subscribe();
+ }
 }
 start();
 </script>
 </body>
-  </html>
+</html>
